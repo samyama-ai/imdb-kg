@@ -42,7 +42,7 @@ import time
 from pathlib import Path
 from samyama import SamyamaClient
 
-GRAPH = "default"
+GRAPH = "imdb"
 
 # _batch_create_edges builds one MATCH ... WHERE <AND-chain> ... CREATE query per call.
 # Empirically, the graph engine's query parser stack-overflows (a native, uncatchable

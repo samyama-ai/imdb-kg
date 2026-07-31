@@ -23,6 +23,16 @@ ORDER BY films_together DESC LIMIT 5
 
 ---
 
+## Documentation
+
+New here? Start with the guides:
+
+| Guide | What it covers |
+|-------|----------------|
+| **[GETTING_STARTED.md](GETTING_STARTED.md)** | prerequisites (Python ≥ 3.10) · install · run the engine (Docker) · load the graph · first query |
+| **[docs/QUERYING.md](docs/QUERYING.md)** | ask questions via **MCP (Claude)**, the **HTTP API**, or the **Samyama CLI** |
+| [docs/100-queries.md](docs/100-queries.md) | 100 example Cypher queries |
+
 ## Schema
 
 **6 node labels** -- Movie (49,632), Person (293,550), AlternateTitle (1,517,802), Series (14,858), Rating (64,490), Genre (28)
@@ -44,26 +54,26 @@ The **director-actor collaboration network** -- `(:Person)-[:DIRECTED]->(:Movie)
 
 ## Quick Start
 
+**Full walkthrough → [GETTING_STARTED.md](GETTING_STARTED.md)** (prerequisites, Docker, loading, querying).
+
 ### Load from snapshot (recommended)
 
-```bash
-# Download
-curl -LO https://github.com/samyama-ai/samyama-graph/releases/download/kg-snapshots-v8/imdb.sgsnap
+Needs **Python ≥ 3.10** for the tooling and **Docker** for the engine:
 
-# Start Samyama and import
-./target/release/samyama
-curl -X POST http://localhost:8080/api/tenants \
-  -H 'Content-Type: application/json' \
-  -d '{"id":"imdb","name":"IMDB KG"}'
-curl -X POST http://localhost:8080/api/tenants/imdb/snapshot/import \
-  -F "file=@imdb.sgsnap"
+```bash
+pip install -r requirements.txt
+docker run --rm -p 8080:8080 -p 6379:6379 public.ecr.aws/f9f6l5u4/samyama-graph:1.1.0
+
+curl -LO https://github.com/samyama-ai/samyama-graph/releases/download/kg-snapshots-v8/imdb.sgsnap   # ~52 MB
+curl -X POST http://localhost:8080/api/tenants -H 'Content-Type: application/json' -d '{"id":"imdb","name":"IMDB KG"}'
+curl -X POST http://localhost:8080/api/tenants/imdb/snapshot/import -F "file=@imdb.sgsnap"
 ```
 
 ### Build from source
 
 ```bash
 git clone https://github.com/samyama-ai/imdb-kg.git && cd imdb-kg
-pip install -e ".[dev]"
+pip install -r requirements.txt          # or: pip install -e ".[dev]" for tests
 mkdir -p data
 curl -LO https://datasets.imdbws.com/title.basics.tsv.gz -o data/title.basics.tsv.gz
 curl -LO https://datasets.imdbws.com/title.ratings.tsv.gz -o data/title.ratings.tsv.gz
@@ -92,10 +102,12 @@ See the full **[100-query showcase](docs/100-queries.md)** -- from single-table 
 ## MCP Server
 
 ```bash
-python -m mcp_server.server --max-titles 5000          # embedded, quick test
-python -m mcp_server.server --url http://localhost:8080 # against a running Samyama server
-python -m mcp_server.server --list-tools                # see all auto-generated + custom tools
+python -m mcp_server.server --max-titles 5000                     # embedded, quick test
+python -m mcp_server.server --url http://localhost:8080 --graph imdb   # against a running Samyama server
+python -m mcp_server.server --list-tools                          # see all auto-generated + custom tools
 ```
+
+Register it with Claude and ask in natural language — see **[docs/QUERYING.md](docs/QUERYING.md)**.
 
 ## Links
 
