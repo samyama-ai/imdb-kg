@@ -35,6 +35,32 @@ New here? Start with the guides:
 
 ## Schema
 
+<!-- schema:begin -->
+<!-- samyama schema imdb.sgsnap | Samyama Graph v1.20.0 | sha256 13a91acd4bb1d5a4d9729a9d883d8f66cd86a9ee2bca19483e527245086445df | 2026-12-24 -->
+```mermaid
+graph LR
+    AlternateTitle["AlternateTitle<br/>1517802"]
+    Genre["Genre<br/>28"]
+    Movie["Movie<br/>49632"]
+    Person["Person<br/>293550"]
+    Rating["Rating<br/>64490"]
+    Series["Series<br/>14858"]
+    Movie -->|"HAS_ALTERNATE_TITLE (1212426)"| AlternateTitle
+    Movie -->|"HAS_GENRE (115004)"| Genre
+    Movie -->|"HAS_RATING (49632)"| Rating
+    Person -->|"ACTED_IN (476166)"| Movie
+    Person -->|"ACTED_IN (165531)"| Series
+    Person -->|"DIRECTED (53304)"| Movie
+    Person -->|"PRODUCED (98902)"| Movie
+    Person -->|"PRODUCED (224)"| Series
+    Person -->|"WROTE (98686)"| Movie
+    Person -->|"WROTE (10546)"| Series
+    Series -->|"HAS_ALTERNATE_TITLE (305376)"| AlternateTitle
+    Series -->|"HAS_GENRE (33470)"| Genre
+    Series -->|"HAS_RATING (14858)"| Rating
+```
+<!-- schema:end -->
+
 **6 node labels** -- Movie (49,632), Person (293,550), AlternateTitle (1,517,802), Series (14,858), Rating (64,490), Genre (28)
 
 **7 edge types** -- HAS_ALTERNATE_TITLE, ACTED_IN, DIRECTED, WROTE, PRODUCED, HAS_RATING, HAS_GENRE
