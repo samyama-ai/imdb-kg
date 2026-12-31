@@ -78,6 +78,50 @@ The **director-actor collaboration network** -- `(:Person)-[:DIRECTED]->(:Movie)
 
 **Data source** -- [IMDB Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/) (`title.basics.tsv`, `title.ratings.tsv`, `name.basics.tsv`, `title.principals.tsv`, `title.akas.tsv`)
 
+### Counts
+
+Measured from the published snapshot `imdb.sgsnap` (release `kg-snapshots-v8`, 52,268,789
+bytes, sha256 `13a91acd4bb1d5a4d9729a9d883d8f66cd86a9ee2bca19483e527245086445df`) on Samyama
+Graph v1.20.0, 2026-12-24.
+
+| Node label | Nodes |
+|---|---:|
+| AlternateTitle | 1,517,802 |
+| Person | 293,550 |
+| Rating | 64,490 |
+| Movie | 49,632 |
+| Series | 14,858 |
+| Genre | 28 |
+| **Total** | **1,940,360** |
+
+| Edge type | Edges |
+|---|---:|
+| HAS_ALTERNATE_TITLE | 1,517,802 |
+| ACTED_IN | 641,697 |
+| HAS_GENRE | 148,474 |
+| WROTE | 109,232 |
+| PRODUCED | 99,126 |
+| HAS_RATING | 64,490 |
+| DIRECTED | 53,304 |
+| **Total** | **2,634,125** |
+
+## Provenance
+
+- **Upstream source:** the [IMDb Non-Commercial Datasets](https://developer.imdb.com/non-commercial-datasets/),
+  downloaded from `https://datasets.imdbws.com/` (the commands under *Build from source*).
+- **What was taken:** five files -- `title.basics` (movies and series), `title.ratings`,
+  `name.basics` (people), `title.principals` (acting, directing, writing, producing credits)
+  and `title.akas` (alternate titles). The build command keeps movies with at least 1,000 votes,
+  series with at least 500, from 1950 on (`--min-votes 1000 --min-votes-series 500 --min-year 1950`).
+- **Version and date:** IMDb states "The data is refreshed daily". The date of
+  the download behind the published snapshot is not recorded in this repository; the snapshot
+  file on the `kg-snapshots-v8` release was uploaded 2026-06-30.
+- **Terms:** personal and non-commercial use only. IMDb's
+  [non-commercial licensing article](https://help.imdb.com/article/imdb/general-information/can-i-use-imdb-data-in-my-software/G5JTRESSHJBBHTGX)
+  says the data "must not be altered/republished/resold/repurposed to create any kind of
+  online/offline database of movie information" (except for individual personal use) and asks
+  for the credit "Information courtesy of IMDb (https://www.imdb.com). Used with permission."
+
 ## Quick Start
 
 **Full walkthrough → [GETTING_STARTED.md](GETTING_STARTED.md)** (prerequisites, Docker, loading, querying).
